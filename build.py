@@ -1323,11 +1323,10 @@ def build_pref(pref, meds, tks, id_of, progs=()):
     emp = _man(ICHIJIKIN + NINPU_KYUFU + _shussan_teate(250000)
                 + _ikukyu(250000) + JIDO_0_2)
     sub_total = _man(ICHIJIKIN + NINPU_KYUFU + JIDO_0_2)
-    desc = (f"{pref}で出産してもらえるお金は、会社員で月給25万円なら3歳までに合計 約{emp}万円、"
-            f"扶養内のパートや自営業なら約{sub_total}万円が目安です(出産育児一時金50万円・"
-            f"妊婦のための支援給付10万円・出産手当金・育休給付金・児童手当の合計)。"
-            f"この額は全国共通で、{pref}で変わるのは子ども医療費助成です。{n}市区町村のうち"
-            f"{top_age}までが{top_age_n}件、所得制限も自己負担もないのが{len(free)}件。"
+    desc = (f"{pref}で出産してもらえるお金は3歳までに約{emp}万円、"
+            f"扶養内なら約{sub_total}万円が目安です。"
+            f"{pref}で変わるのは子ども医療費で、{n}市区町村のうち{top_age}までが{top_age_n}件、"
+            f"所得制限も自己負担もないのが{len(free)}件。"
             f"保育所の申込{apply_sum:,}人・待機児童{wait_sum}人。")
 
     parts = [head(title, desc, f"/{urllib.parse.quote(pref_id(pref))}.html",
