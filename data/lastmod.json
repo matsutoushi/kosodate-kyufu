@@ -1,7 +1,7 @@
 {
 "/": {
-"date": "2026-11-04",
-"hash": "349c7421e54e0018908dd768a1afe941"
+"date": "2026-12-20",
+"hash": "5280ae08b02fd7ca79f7fec0a9bf9f97"
 },
 "/chiiki-list.html": {
 "date": "2026-11-04",
@@ -4084,8 +4084,8 @@
 "hash": "1ae4946f5d285f568899715456b49dbe"
 },
 "/hikaku-furusato.html": {
-"date": "2026-11-04",
-"hash": "e94c6f52f462e69e3a6fa208527614fc"
+"date": "2026-12-20",
+"hash": "0d4fefb7117b4ac1c343af1d2de1955a"
 },
 "/hikaku-kawanai.html": {
 "date": "2026-09-21",
@@ -4132,8 +4132,12 @@
 "hash": "3fb5a1d6cc389c07cb791ac47b3be509"
 },
 "/ikukyu-jiki.html": {
-"date": "2026-11-03",
-"hash": "0354b4d9094c648e0dded1b5910db6ce"
+"date": "2026-12-20",
+"hash": "f8f86004ac8521fa8c7f5f0e954c55fd"
+},
+"/ikukyu-nenmatsu.html": {
+"date": "2026-12-20",
+"hash": "66e5bda814546df9c71d31c4c5ce69cd"
 },
 "/iryohi-5nen.html": {
 "date": "2026-11-03",
