@@ -1017,16 +1017,17 @@ def city_meta(c, med, tk, rank):
     # 実際の検索は「杉並区 子供 手当 10万円」「中野区 出産 10万円」のように金額で来ている
     # (GSC 2026-09-21)。手で調べた給付の中に該当があるページだけ、金額を題に出す。
     pnames = " ".join(p["name"] for p in c.get("programs", []))
-    if c["pref"] == "東京都" and "応援ギフト" in pnames and "018サポート" in pnames:
-        for cand in (f'{c["city"]}の子育て給付金｜出産10万円分ギフト・018で月5千円',
-                     f'{c["city"]}の子育て給付金｜出産10万円分・月5千円'):
+    if c["pref"] == "東京都" and "赤ちゃんファースト" in pnames and "018サポート" in pnames:
+        for cand in (f'{c["city"]}の子育て給付金｜妊娠・出産で10万円・018で月5千円',
+                     f'{c["city"]}の子育て給付金｜出産で10万円・月5千円'):
             title = cand
             if len(title) <= 32:
                 break
 
     bits = []
-    if c["pref"] == "東京都" and "応援ギフト" in pnames and "018サポート" in pnames:
-        bits.append("出産・子育て応援ギフト10万円分、018サポート月5,000円。")
+    if c["pref"] == "東京都" and "赤ちゃんファースト" in pnames and "018サポート" in pnames:
+        bits.append("妊婦のための支援給付で妊娠・出産時に計10万円（現金）、"
+                    "都の赤ちゃんファースト、018サポート月5,000円。")
     if med:
         span = (f'通院・入院とも{med["age_out"]}まで'
                 if med["age_out"] == med["age_in"]
@@ -2616,6 +2617,22 @@ def main():
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
 
     print(f"ビルド完了: {len(data['programs'])}制度 + トップ + しんだん → {SITE}")
+    # 自治体の制度は年度替わり(4月)と半年後(10月)に変わる。2026-12の監査では、
+    # 7月に調べた東京23区のデータの多くが誤っていた。確認から半年たったものを知らせる。
+    if "cj" in locals():
+        stale = []
+        for c in cj["cities"]:
+            try:
+                d = datetime.date.fromisoformat(c.get("checked", ""))
+            except ValueError:
+                stale.append((c["city"], "未記入"))
+                continue
+            if (datetime.date.today() - d).days > 183:
+                stale.append((c["city"], c["checked"]))
+        if stale:
+            print(f"  ⚠ 確認から半年を過ぎた自治体ページ {len(stale)}件(公式で引き直してください):")
+            for city, d in stale:
+                print(f"    - {city}({d})")
     print(f"  CNAME({DOMAIN}) / sitemap.xml({len(pages)}URL・更新{changed}件) / robots.txt")
     if not GA4_ID:
         print("  ※GA4未設定: build.py の GA4_ID に測定IDを入れると全ページに反映されます")
